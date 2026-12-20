@@ -187,10 +187,11 @@ class TestFFmpegCoroutine:
         - Answer: Sending ^C to Python subprocess objects on Windows
           https://stackoverflow.com/a/7980368/12721873
         """
+        env = logging_environment.create_env()
         command = f"start {sys.executable} tests\\testlibraries\\subprocess_wrapper_windows.py"
         # shell=True required: 'start' is a Windows shell built-in command, not an executable.
         # This is safe as the command uses only sys.executable and hardcoded paths with no user input.
-        with Popen(command, shell=True, env=logging_environment.create_env()) as popen:  # noqa: DUO116,S602,RUF100  # nosec
+        with Popen(command, shell=True, env=env) as popen:  # noqa: DUO116,S602,RUF100  # nosec
             LocalSocket.send(str(path_file_input))
             assert LocalSocket.receive() == "Next"
             LocalSocket.send(str(path_file_output))
