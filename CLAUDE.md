@@ -127,7 +127,7 @@ The library uses a factory pattern to handle platform differences:
 
 ## Configuration Notes
 
-- **Line Length**: Flake8 uses max 108 chars (to work with flake8-bugbear B950 which allows 10% over), Ruff/Black use 119
+- **Line Length**: Flake8 uses max 109 chars (to work with flake8-bugbear B950 which allows 10% over), Ruff/Black use 119
 - **Type Checking**: mypy runs in strict mode; ignores missing imports for `ffmpeg`, `win32api`, `win32con`
 - **Import Style**: Ruff configured with `force-single-line = true` for imports
 - **Docstrings**: Google-style convention, minimum length 7 characters (shorter functions may skip docstrings)

@@ -148,7 +148,7 @@ wrap-summaries = 119
 # - Using Black with other tools - Black 25.1.0 documentation
 #   https://black.readthedocs.io/en/stable/guides/using_black_with_other_tools.html#bugbear
 # Set max_line_length to account for B950's 10% allowance to maintain consistency with pyvelocity
-max_line_length = 108
+max_line_length = 109
 extend_ignore = [
   # For compatibility with Black:
   # - Using Black with other tools - Black 25.1.0 documentation
@@ -161,6 +161,10 @@ extend_ignore = [
   # Cohesion may be in experimental.
   "H601",
 ]
+# Since B9 (including B950: line too long) in flake8-bugbear is disabled by default
+extend_select = ["B9"]
+# Since multiprocessing requires Unix sockets, which the sandbox of Claude Code denies
+jobs = 1
 statistics = true
 show_source = true
 exclude = [
@@ -192,9 +196,6 @@ disable = [
 [tool.pylint.basic]
 docstring-min-length = "7"
 
-[tool.pylint.format]
-max-line-length = 119
-
 [tool.pylint.options]
 # Since this rule against single responsibility principle.
 # - python - Why does Pylint want two public methods per class? - Stack Overflow
@@ -214,6 +215,12 @@ line-length = 119
 
 [tool.ruff.lint]
 external = [
+  # flake8-bugbear: Rules that Ruff doesn't implement or runs only in preview
+  "B043",
+  "B901",
+  "B903",
+  "B909",
+  "B950",
   "DUO",  # dlint
   "H",    # Openstack/hacking
 ]
