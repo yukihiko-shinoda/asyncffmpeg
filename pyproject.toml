@@ -136,7 +136,7 @@ recursive = true
 # For compatibility with Black
 # - How to Configure docformatter — docformatter 1.7.5 documentation
 #   https://docformatter.readthedocs.io/en/stable/configuration.html#a-note-on-options-to-control-styles
-pre_summary_space = true
+black = true
 wrap-descriptions = 119
 wrap-summaries = 119
 
